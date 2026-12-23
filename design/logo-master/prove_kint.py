@@ -1,4 +1,4 @@
-"""Fidelity proof for kint-lockup.svg against the render, the lsa way: rasterise the SVG at the
+"""Fidelity proof for kint-lockup.svg against the render: rasterise the SVG at the
 source's exact scale and offset (4x, then box-downsample so the fractional offset survives),
 composite on the render's paper colour, and compare. Also a per-layer mask IoU, a proof sheet
 (source | vector) and a favicon strip of the leaf at 512 to 16 px."""
@@ -8,7 +8,7 @@ c = json.load(open("colours.json")); rep = json.load(open("report.json"))
 paper = tuple(int(round(v)) for v in c["paper"]); ink = "#%02x%02x%02x" % tuple(int(round(v)) for v in c["ink"]); cob = "#%02x%02x%02x" % tuple(int(round(v)) for v in c["cobalt"])
 box = c["box"]; s = rep["vb_scale"]; ox, oy = rep["vb_offset"]
 vbw, vbh = [float(x) for x in rep["viewBox"].split()[2:]]
-SRC = "/Users/alkautsar/Documents/s0nderlabs/kint/design/mocks/assets/logo-mark.png"; src = Image.open(SRC).convert("RGB")
+SRC = "../mocks/assets/logo-mark.png"; src = Image.open(SRC).convert("RGB")
 # 1. colour the master for the proof
 svg = open("kint-lockup.svg").read().replace('fill="currentColor"', f'fill="{ink}"').replace('fill="var(--kint-accent,#0A44F5)"', f'fill="{cob}"')
 open("proof_colour.svg", "w").write(svg)

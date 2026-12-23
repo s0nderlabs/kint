@@ -1,4 +1,4 @@
-"""LSA wordmark: raster -> precise geometric master SVG.
+"""Wordmark: raster -> precise geometric master SVG.
 
 Pipeline
 --------
@@ -44,7 +44,7 @@ from PIL import Image
 from skimage import measure
 
 # ---------------------------------------------------------------- parameters
-SOURCE_PNG = ("/Users/alkautsar/Documents/larisamaarnold/scripts/rebrand-ab/"
+SOURCE_PNG = ("./source/"
               "out/logos7/r7_ref09_nbpro_t1.png")
 CROP = (777, 203, 124, 411)       # w, h, x, y: ink bbox of SOURCE_PNG plus 4 px
 SRC_GRAY_4X = "gray4x.png"        # 4x bilinear upscale of the cropped source
@@ -959,8 +959,8 @@ def main():
     vb = f"0 0 {fmt(vb_w)} {fmt(VB_H)}"
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" '
-        f'fill="currentColor" role="img" aria-label="LSA">'
-        f'<title>LSA</title><path fill-rule="evenodd" d="{d}"/></svg>\n'
+        f'fill="currentColor" role="img" aria-label="wordmark">'
+        f'<title>wordmark</title><path fill-rule="evenodd" d="{d}"/></svg>\n'
     )
     with open("master_raw.svg", "w") as f:
         f.write(svg)

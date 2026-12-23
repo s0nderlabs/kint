@@ -1,4 +1,4 @@
-tenant kint-demo  space bd2a3b5b8f3fb4c8  store /Users/alkautsar/.sibyl-memory/memory.db
+tenant kint-demo  space bd2a3b5b8f3fb4c8  store ~/.sibyl-memory/memory.db
 owner 0xC635e6Eb223aE14143E23cEEa9440bC773dc87Ec  data key cached
 last anchored on this machine: seq 2 block 51081880 rows 15
 unanchored: 0 changed, 0 deleted

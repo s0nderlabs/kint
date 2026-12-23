@@ -1,11 +1,11 @@
-"""Compose the master: the word from the lsa vectoriser (crisp corners, axis-snapped), the leaf and
+"""Compose the master: the word from the wordmark vectoriser (crisp corners, axis-snapped), the leaf and
 the dot from potrace (smooth curves), both mapped into the same shared viewBox measured off the render."""
 import re, json, subprocess
 rep = json.load(open("report.json")); s = rep["vb_scale"]; ox, oy = rep["vb_offset"]; vb = rep["viewBox"]
-lock = open("lockup_lsa.svg").read()
+lock = open("lockup_base.svg").read()
 ink_d = re.search(r'<path fill="currentColor" fill-rule="evenodd" d="([^"]+)"', lock).group(1)
 import os
-INK_MODE = os.environ.get("INK_MODE", "lsa")
+INK_MODE = os.environ.get("INK_MODE", "base")
 if INK_MODE == "potrace":
     pi = open("ink_potrace.svg").read(); pitr = re.search(r'transform="([^"]+)"', pi).group(1)
     pid = " ".join(re.findall(r'<path[^>]*d="([^"]+)"', pi)); pid = re.sub(r"\s+", " ", pid).strip()

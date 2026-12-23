@@ -1,6 +1,6 @@
 """kint lockup: the GPT Image 2.5 render -> one geometric master SVG, 1:1.
 
-Reuses larisamaarnold's vectoriser (lsa_build_master.py, copied verbatim) as a library:
+Reuses the wordmark vectoriser (wordmark_master.py) as a library:
 the same subpixel isocontour, RDP, TLS line fits, curve runs, tangency snapping, vertices as
 line intersections, axis snapping and cubic emission. Two layers are traced from two soft
 colour masks of the same render (ink = the word, cobalt = the leaf and the square dot; the
@@ -14,7 +14,7 @@ Run: .venv/bin/python build_kint.py   then   .venv/bin/python prove_kint.py
 import json, numpy as np
 from PIL import Image
 from skimage import measure
-import lsa_build_master as B
+import wordmark_master as B
 
 B.SLANT_BAND_DEG = 0.0            # the mark is upright: no italic-slant snapping
 LAYERS = [("ink", "gray4x_ink.png"), ("blue", "gray4x_blue.png")]

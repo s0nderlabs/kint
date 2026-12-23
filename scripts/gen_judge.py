@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerate docs/judge.md's claims table with live file:line pointers. Run from the repo root."""
 import re
-S = "/Users/alkautsar/Documents/s0nderlabs/Sibyl-Memory/sibyl-memory-client/src/sibyl_memory_client/"
+S = "../Sibyl-Memory/sibyl-memory-client/src/sibyl_memory_client/"
 
 
 def line(path, pattern):
